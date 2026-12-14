@@ -9,7 +9,7 @@ import MoradkPage from './pages/MoradkPage'
 
 function AppShell() {
   const { pathname } = useRouter()
-  const isMoradkPage = pathname === '/projects/moradk'
+  const isMoradkPage = pathname === '/projects/moradk' || pathname === '/project/moradk'
 
   useEffect(() => {
     document.title = isMoradkPage

@@ -1,10 +1,8 @@
 import { useRef } from 'react'
 import discoverResultsImg from '../../assets/moradk/discover-results.webp'
 import discoverSearchImg from '../../assets/moradk/discover-search.webp'
-import AnimatedHeading from '../../components/motion/AnimatedHeading'
-import CursorTooltip from '../../components/motion/CursorTooltip'
-import RevealParagraph from '../../components/motion/RevealParagraph'
 import { gsap, useGSAP } from '../../lib/gsap'
+import { EditorialHeading, HalfBlackStrip } from './MoradkEditorialPrimitives'
 
 function MoradkDiscoverSection() {
   const sectionRef = useRef<HTMLElement>(null)
@@ -16,41 +14,22 @@ function MoradkDiscoverSection() {
 
       const media = gsap.matchMedia()
       media.add('(prefers-reduced-motion: no-preference)', () => {
-        const cards = section.querySelectorAll<HTMLElement>('[data-discover-card]')
-        const leftPhone = section.querySelector<HTMLElement>('[data-discover-parallax="left"]')
-        const rightPhone = section.querySelector<HTMLElement>('[data-discover-parallax="right"]')
-
-        if (cards.length) {
-          gsap.fromTo(
-            cards,
-            { y: 36, opacity: 0 },
-            {
-              y: 0,
-              opacity: 1,
-              duration: 0.85,
-              stagger: 0.14,
-              ease: 'power3.out',
-              scrollTrigger: {
-                trigger: cards[0],
-                start: 'top 84%',
-                once: true,
-              },
-            },
-          )
-        }
+        const leftPhone = section.querySelector<HTMLElement>('[data-discover-phone="left"]')
+        const rightPhone = section.querySelector<HTMLElement>('[data-discover-phone="right"]')
 
         if (leftPhone) {
           gsap.fromTo(
             leftPhone,
-            { y: 16 },
+            { y: 56, opacity: 0 },
             {
-              y: -16,
-              ease: 'none',
+              y: 0,
+              opacity: 1,
+              duration: 0.95,
+              ease: 'power3.out',
               scrollTrigger: {
-                trigger: section,
-                start: 'top bottom',
-                end: 'bottom top',
-                scrub: 1,
+                trigger: leftPhone,
+                start: 'top 86%',
+                once: true,
               },
             },
           )
@@ -59,9 +38,26 @@ function MoradkDiscoverSection() {
         if (rightPhone) {
           gsap.fromTo(
             rightPhone,
-            { y: -16 },
+            { y: 40, opacity: 0 },
             {
-              y: 16,
+              y: 0,
+              opacity: 1,
+              duration: 0.95,
+              delay: 0.12,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: rightPhone,
+                start: 'top 86%',
+                once: true,
+              },
+            },
+          )
+
+          gsap.fromTo(
+            rightPhone,
+            { yPercent: 2 },
+            {
+              yPercent: -3,
               ease: 'none',
               scrollTrigger: {
                 trigger: section,
@@ -84,80 +80,71 @@ function MoradkDiscoverSection() {
       ref={sectionRef}
       id="discover"
       aria-labelledby="moradk-discover-heading"
-      className="relative w-full scroll-mt-20 bg-[#f5f5f5] py-20 md:scroll-mt-24 md:py-28 lg:py-32"
+      className="relative w-full scroll-mt-20 overflow-hidden bg-white md:scroll-mt-24"
     >
-      <div className="mx-auto w-full max-w-[1440px] px-6 sm:px-8 lg:px-12 xl:px-16">
-        <div className="border-b border-ink/12 pb-8 md:pb-10">
-          <p className="mb-2 text-xs font-medium tracking-[0.2em] uppercase text-ink/50">
-            [02 / Discovery Flow]
-          </p>
-          <AnimatedHeading
-            as="h2"
-            id="moradk-discover-heading"
-            className="text-[clamp(30px,4vw,56px)] leading-[1.05] tracking-tight"
-          >
-            DISCOVER COURSES &amp; REVIEWS
-          </AnimatedHeading>
-          <RevealParagraph className="mt-4 max-w-[62ch] text-xs font-medium leading-relaxed text-ink/70 sm:text-sm md:text-[15px]">
-            Students can search immediately by course name or code, switch between Most Reviewed,
-            {' '}Popularity, and Rating pills, and scan concise semester-tagged review cards before diving deeper.
-          </RevealParagraph>
+      {/* Main 50/50 split canvas (#d9d9d9 left / #ffffff right on md+) */}
+      <div className="relative w-full">
+        {/* Desktop left half solid gray backdrop */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 hidden w-1/2 bg-[#d9d9d9] md:block"
+        />
+
+        {/* Editorial header spanning smoothly across the 50/50 gray-to-white seam */}
+        <div className="relative z-20 bg-[#d9d9d9] md:bg-transparent">
+          <div className="w-full px-6 pt-12 pb-6 sm:px-10 sm:pt-14 md:pt-16 md:pb-8 lg:px-12 lg:pt-18">
+            <EditorialHeading id="moradk-discover-heading" barTone="white">
+              Discover Courses & Reviews
+            </EditorialHeading>
+            <p className="mt-4 max-w-[104ch] text-xs font-normal leading-relaxed text-[#111111]/85 sm:text-sm lg:text-[14.5px]">
+              Students can search courses by name or code, filter by most reviewed or rating,
+              {' '}and scan concise semester-tagged reviews.
+            </p>
+          </div>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 lg:mt-12 lg:grid-cols-2">
-          <article
-            data-discover-card="left"
-            data-cursor-label="Search & Filter Courses"
-            className="flex flex-col border border-ink/12 bg-[#e9e9e9]"
-          >
-            <header className="flex items-center justify-between border-b border-ink/12 px-5 py-3.5 text-[11px] font-bold tracking-[0.16em] uppercase text-ink">
-              <span>02.A — LIVE COURSE SEARCH</span>
-              <span aria-hidden="true" className="size-2 bg-[#f16322]" />
-            </header>
-            <div className="flex min-h-[380px] flex-1 items-center justify-center overflow-hidden p-8 sm:min-h-[460px] sm:p-12">
+        {/* Two phones side-by-side: cropped angled search phone left, floating results phone right */}
+        <div className="relative z-10 grid w-full grid-cols-1 md:grid-cols-2">
+          {/* Left 50% (#d9d9d9): large angled phone bleeding cleanly off the bottom edge */}
+          <div className="flex items-end justify-center overflow-hidden bg-[#d9d9d9] px-6 pt-6 sm:px-10 md:bg-transparent md:pt-4 lg:px-12">
+            <div
+              data-discover-phone="left"
+              className="-mb-[26%] w-[78%] max-w-[400px] sm:w-[68%] md:-mb-[28%] md:w-[76%] md:max-w-[460px] lg:max-w-[500px]"
+            >
               <img
-                data-discover-parallax="left"
                 src={discoverSearchImg}
                 alt="MORADK live course search interface showing filter chips and review counts per subject"
                 width={651}
                 height={1500}
                 loading="lazy"
-                className="h-[340px] w-auto object-contain drop-shadow-[0_24px_36px_rgba(30,30,30,0.16)] sm:h-[420px]"
+                className="block h-auto w-full object-contain drop-shadow-[0_24px_38px_rgba(0,0,0,0.16)]"
               />
             </div>
-            <p className="border-t border-ink/12 bg-white/80 px-5 py-4 text-xs font-medium text-ink/75">
-              Instant search with filter pills and live review count badges.
-            </p>
-          </article>
+          </div>
 
-          <article
-            data-discover-card="right"
-            data-cursor-label="Ranked Review Feed"
-            className="flex flex-col border border-ink/12 bg-white"
-          >
-            <header className="flex items-center justify-between border-b border-ink/12 px-5 py-3.5 text-[11px] font-bold tracking-[0.16em] uppercase text-ink">
-              <span>02.B — RANKED REVIEW FEED</span>
-              <span className="text-[10px] font-medium text-ink/45">SORTED BY RATING</span>
-            </header>
-            <div className="flex min-h-[380px] flex-1 items-center justify-center overflow-hidden p-8 sm:min-h-[460px] sm:p-12">
+          {/* Right 50% (#ffffff): centered straight-on results phone floating on pure white */}
+          <div className="flex items-center justify-center bg-white px-6 py-12 sm:px-10 sm:py-16 md:bg-transparent md:py-14 lg:px-12 lg:py-18">
+            <div
+              data-discover-phone="right"
+              className="w-[74%] max-w-[330px] sm:w-[62%] md:w-[66%] md:max-w-[360px] lg:max-w-[395px]"
+            >
               <img
-                data-discover-parallax="right"
                 src={discoverResultsImg}
                 alt="MORADK search results interface displaying Foundation English review cards with star ratings"
                 width={652}
                 height={1070}
                 loading="lazy"
-                className="h-[340px] w-auto object-contain sm:h-[420px]"
+                className="block h-auto w-full object-contain"
               />
             </div>
-            <p className="border-t border-ink/12 bg-[#fafafa] px-5 py-4 text-xs font-medium text-ink/75">
-              Review cards surfacing semester tags, engagement counts, and star scores.
-            </p>
-          </article>
+          </div>
         </div>
       </div>
 
-      <CursorTooltip containerRef={sectionRef} />
+      {/* Bottom-right half-split solid black transition strip */}
+      <HalfBlackStrip className="relative z-20 bg-white">
+        Sort by Most Reviewed, Popularity, or Rating — with live semester tags.
+      </HalfBlackStrip>
     </section>
   )
 }

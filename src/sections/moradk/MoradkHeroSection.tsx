@@ -1,26 +1,11 @@
 import { useRef } from 'react'
 import moradkLogo from '../../assets/ALL SVG WHITE/svg_moradk.svg'
 import heroHandImg from '../../assets/moradk/hero-hand.webp'
-import AnimatedHeading from '../../components/motion/AnimatedHeading'
-import RevealParagraph from '../../components/motion/RevealParagraph'
 import { gsap, useGSAP } from '../../lib/gsap'
+import { HalfBlackStrip } from './MoradkEditorialPrimitives'
 
 const BEHANCE_URL =
   'https://www.behance.net/gallery/255584129/-(MORADK)-Student-Powered-Course-Review-App'
-
-const metadataItems = [
-  { label: 'ROLE', value: 'UI/UX Design & Frontend' },
-  { label: 'PLATFORM', value: 'Mobile-First Web App' },
-  { label: 'CONTEXT', value: 'KMITL · School of Science' },
-  { label: 'STATUS', value: 'Design Preview', hasSignalDot: true },
-]
-
-const marqueePhrases = [
-  'STUDENT-POWERED COURSE REVIEWS',
-  'PASS DOWN CAMPUS WISDOM',
-  'VERIFIED KMITL EXPERIENCE',
-  'TRANSPARENT PEER INSIGHTS',
-]
 
 function MoradkHeroSection() {
   const sectionRef = useRef<HTMLElement>(null)
@@ -32,39 +17,50 @@ function MoradkHeroSection() {
 
       const media = gsap.matchMedia()
       media.add('(prefers-reduced-motion: no-preference)', () => {
-        const heroVisual = section.querySelector<HTMLElement>('[data-hero-visual]')
-        const heroBadges = section.querySelectorAll<HTMLElement>('[data-hero-badge]')
-        const heroParallax = section.querySelector<HTMLElement>('[data-hero-parallax]')
+        const handWrap = section.querySelector<HTMLElement>('[data-hero-hand]')
+        const handParallax = section.querySelector<HTMLElement>('[data-hero-parallax]')
+        const taglines = section.querySelectorAll<HTMLElement>('[data-hero-tagline]')
+        const hairline = section.querySelector<HTMLElement>('[data-hero-hairline]')
+        const headerItems = section.querySelectorAll<HTMLElement>('[data-hero-header]')
 
-        if (heroVisual) {
+        if (headerItems.length) {
           gsap.fromTo(
-            heroVisual,
+            headerItems,
+            { y: -10, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.65, stagger: 0.08, ease: 'power3.out' },
+          )
+        }
+
+        if (handWrap) {
+          gsap.fromTo(
+            handWrap,
             { y: 48, opacity: 0, scale: 0.97 },
-            { y: 0, opacity: 1, scale: 1, duration: 1, ease: 'power3.out' },
+            { y: 0, opacity: 1, scale: 1, duration: 0.95, ease: 'power3.out' },
           )
         }
 
-        if (heroBadges.length) {
+        if (taglines.length) {
           gsap.fromTo(
-            heroBadges,
-            { y: 16, opacity: 0 },
-            {
-              y: 0,
-              opacity: 1,
-              duration: 0.75,
-              stagger: 0.12,
-              delay: 0.35,
-              ease: 'power3.out',
-            },
+            taglines,
+            { y: 14, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.75, stagger: 0.12, delay: 0.28, ease: 'power3.out' },
           )
         }
 
-        if (heroParallax) {
+        if (hairline) {
           gsap.fromTo(
-            heroParallax,
-            { scale: 1 },
+            hairline,
+            { scaleY: 0 },
+            { scaleY: 1, duration: 0.9, delay: 0.45, ease: 'power3.out' },
+          )
+        }
+
+        if (handParallax) {
+          gsap.fromTo(
+            handParallax,
+            { y: 0 },
             {
-              scale: 1.035,
+              y: -20,
               ease: 'none',
               scrollTrigger: {
                 trigger: section,
@@ -87,135 +83,98 @@ function MoradkHeroSection() {
       ref={sectionRef}
       id="overview"
       aria-labelledby="moradk-hero-heading"
-      className="w-full scroll-mt-20 overflow-x-clip bg-white md:scroll-mt-24 lg:flex lg:h-[670px] lg:flex-col xl:h-[700px] 2xl:h-[824px]"
+      className="relative w-full scroll-mt-20 overflow-hidden bg-white md:scroll-mt-24"
     >
-      <div className="mx-auto flex w-full max-w-[1440px] px-6 sm:px-8 lg:min-h-0 lg:flex-1 lg:px-12 xl:px-16">
-        <div className="grid w-full flex-1 min-h-0 grid-cols-1 items-end gap-10 pt-8 sm:pt-10 lg:h-full lg:grid-cols-12 lg:grid-rows-1 lg:items-stretch lg:gap-8 lg:pt-0">
-          <div className="flex flex-col items-start justify-center pb-2 lg:col-span-6 lg:py-8">
-            <p className="mb-4 text-xs font-bold tracking-[0.16em] uppercase text-ink/60 lg:text-sm">
-              [05 / Mobile Web &amp; UI/UX Design]
-            </p>
+      <h1 id="moradk-hero-heading" className="sr-only">
+        ม.รดก (MORADK) — Student-Powered Course Review Platform
+      </h1>
+
+      {/* Main pure-white editorial hero canvas */}
+      <div className="relative flex min-h-[540px] w-full flex-col justify-between px-6 pt-5 sm:min-h-[600px] sm:px-10 md:h-[clamp(560px,calc(100svh-124px),740px)] md:pt-7 lg:px-12">
+        {/* Top corner lockups: MORADK brand left, subtle case-study link right */}
+        <div className="relative z-20 flex items-center justify-between gap-4">
+          <div data-hero-header className="flex items-center gap-3">
             <img
               src={moradkLogo}
-              alt="ม.รดก wordmark"
-              className="mb-4 h-9 w-auto object-contain brightness-0 sm:h-11"
+              alt="ม.รดก"
+              className="h-7 w-auto object-contain brightness-0 sm:h-8"
             />
-            <AnimatedHeading
-              as="h1"
-              id="moradk-hero-heading"
-              className="text-[clamp(40px,5.2vw,74px)] leading-none tracking-tight"
-            >
-              MORADK
-            </AnimatedHeading>
-
-            <RevealParagraph className="mt-4 text-base font-bold leading-snug text-ink sm:text-lg lg:text-xl">
-              Student-Powered Course Review Platform.
-            </RevealParagraph>
-
-            <RevealParagraph className="mt-3 max-w-[54ch] text-xs font-medium leading-relaxed text-ink/70 sm:text-sm lg:text-[15px]">
-              A mobile-first platform built for KMITL students to discover honest course reviews,
-              {' '}browse verified faculty profiles, share study sheets, and pass down academic wisdom every semester.
-            </RevealParagraph>
-
-            <div className="mt-7 flex flex-wrap items-center gap-3 lg:mt-8">
-              <a
-                href="#discover"
-                className="inline-flex items-center gap-2.5 bg-ink px-5 py-2.5 text-xs font-bold tracking-[0.14em] uppercase text-white transition-colors hover:bg-ink/85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
-              >
-                Explore Case Study <span aria-hidden="true">↓</span>
-              </a>
-              <a
-                href={BEHANCE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 border border-ink/25 bg-white px-5 py-2.5 text-xs font-bold tracking-[0.14em] uppercase text-ink transition-colors hover:border-ink hover:bg-ink hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
-              >
-                View on Behance <span aria-hidden="true">↗</span>
-              </a>
-            </div>
           </div>
 
-          <div className="relative flex min-h-0 items-end justify-center overflow-hidden pt-4 lg:col-span-6 lg:h-full lg:pt-3">
-            <div
-              data-hero-badge
-              className="pointer-events-none absolute top-[5%] left-0 z-20 hidden items-center gap-2 border border-ink/15 bg-white/95 px-3 py-1.5 text-[10px] font-bold tracking-[0.14em] uppercase text-ink sm:flex"
+          <div data-hero-header className="flex items-center gap-4 text-xs font-medium text-[#111111]/75 sm:gap-5">
+            <a
+              href={BEHANCE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 transition-colors hover:text-black focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
             >
-              <span aria-hidden="true" className="size-1.5 bg-[#f16322]" />
-              <span>KMITL COURSE LEGACY</span>
-            </div>
+              <span>Behance</span>
+            </a>
+          </div>
+        </div>
 
-            <div
-              data-hero-badge
-              className="pointer-events-none absolute top-[13%] right-0 z-20 hidden items-center gap-2 border border-ink/15 bg-ink px-3 py-1.5 text-[10px] font-bold tracking-[0.14em] uppercase text-white sm:flex"
+        {/* Mobile compact taglines above the hand mockup */}
+        <div className="relative z-20 mt-6 flex flex-col gap-1.5 text-center md:hidden">
+          <p data-hero-tagline className="text-xs font-medium text-[#111111]/90">
+            A student-powered course review platform.
+          </p>
+          <p data-hero-tagline className="text-xs font-normal text-[#111111]/65">
+            Honest insights from real university experiences.
+          </p>
+        </div>
+
+        {/* Desktop flanking editorial taglines + delicate vertical hairline */}
+        <div className="pointer-events-none absolute inset-x-6 top-[47%] z-20 hidden -translate-y-1/2 items-start justify-between sm:inset-x-10 md:flex lg:inset-x-12">
+          <div className="relative max-w-[220px] lg:max-w-[255px]">
+            <p
+              data-hero-tagline
+              className="text-xs font-medium leading-snug tracking-[-0.01em] text-[#111111] lg:text-[13px]"
             >
-              <span>05506011 · HCI REVIEW</span>
-            </div>
+              A student-powered course review platform.
+            </p>
+            <span
+              aria-hidden="true"
+              data-hero-hairline
+              className="mt-8 ml-10 block h-24 w-px origin-top bg-black/15 lg:mt-10 lg:ml-14 lg:h-32"
+            />
+          </div>
 
-            <div data-hero-visual className="relative z-10 flex w-full justify-center lg:h-full lg:min-h-0 lg:items-end">
-              <div data-hero-parallax className="flex w-full origin-bottom justify-center lg:h-full lg:min-h-0 lg:items-end">
-                <img
-                  src={heroHandImg}
-                  alt="Hand holding iPhone displaying MORADK Review Detail screen for Human-Computer Interaction"
-                  width={1309}
-                  height={1800}
-                  className="block h-auto w-[86%] max-w-[430px] object-contain object-bottom sm:max-w-[480px] lg:h-full lg:max-h-full lg:w-auto lg:max-w-full"
-                />
-              </div>
+          <div className="max-w-[220px] text-right lg:max-w-[255px]">
+            <p
+              data-hero-tagline
+              className="text-xs font-medium leading-snug tracking-[-0.01em] text-[#111111] lg:text-[13px]"
+            >
+              Real insights from real university experiences.
+            </p>
+          </div>
+        </div>
+
+        {/* Centered hand-holding-iPhone anchored flush to the bottom edge */}
+        <div className="relative z-10 mt-6 flex flex-1 items-end justify-center md:mt-0 md:min-h-0">
+          <div
+            data-hero-hand
+            className="flex h-full w-full items-end justify-center"
+          >
+            <div
+              data-hero-parallax
+              className="flex h-full w-full items-end justify-center"
+            >
+              <img
+                src={heroHandImg}
+                alt="Hand holding iPhone displaying MORADK Review Detail screen for Human-Computer Interaction"
+                width={1309}
+                height={1800}
+                className="block h-auto max-h-[470px] w-[82%] max-w-[360px] object-contain object-bottom sm:max-h-[540px] sm:max-w-[420px] md:h-[calc(100%+2.5rem)] md:max-h-none md:w-auto md:max-w-[54%]"
+              />
             </div>
           </div>
         </div>
       </div>
 
-      <div className="lg:shrink-0">
-        <div className="border-t border-ink/12 bg-white">
-          <dl className="mx-auto grid w-full max-w-[1440px] grid-cols-2 divide-ink/12 px-6 sm:px-8 lg:grid-cols-4 lg:divide-x lg:px-12 xl:px-16">
-            {metadataItems.map(({ label, value, hasSignalDot }, index) => (
-              <div
-                key={label}
-                className={`py-3.5 lg:py-4 xl:py-5 ${
-                  index % 2 === 0 ? 'pr-4' : 'pl-4'
-                } ${
-                  index >= 2 ? 'border-t border-ink/12 lg:border-t-0' : ''
-                } lg:px-6 lg:first:pl-0 lg:last:pr-0`}
-              >
-                <dt className="text-[10px] font-medium tracking-[0.18em] uppercase text-ink/45">
-                  {label}
-                </dt>
-                <dd className="mt-1.5 flex items-center gap-2 text-xs font-bold tracking-wide text-ink sm:text-sm">
-                  {hasSignalDot && <span aria-hidden="true" className="size-2 shrink-0 bg-[#f16322]" />}
-                  <span>{value}</span>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-
-        <div data-nav-surface="dark" className="logo-marquee w-full overflow-hidden bg-ink py-3.5 text-white md:py-4">
-          <div className="logo-marquee-track flex w-max">
-            {[0, 1].map((copy) => (
-              <ul
-                key={copy}
-                aria-label={copy === 0 ? 'MORADK highlights' : undefined}
-                aria-hidden={copy === 1 ? true : undefined}
-                className="flex min-h-6 min-w-[100vw] shrink-0 items-center gap-10 pr-10 text-xs font-bold tracking-[0.18em] uppercase md:min-h-7"
-              >
-                {marqueePhrases.map((phrase) => (
-                  <li key={phrase} className="flex shrink-0 items-center gap-6">
-                    <img
-                      src={moradkLogo}
-                      alt={copy === 0 ? 'ม.รดก' : ''}
-                      className="h-5 w-auto object-contain opacity-90 md:h-6"
-                    />
-                    <span aria-hidden="true" className="size-1.5 bg-[#f16322]" />
-                    <span className="text-white/90">{phrase}</span>
-                    <span aria-hidden="true" className="text-white/30">·</span>
-                  </li>
-                ))}
-              </ul>
-            ))}
-          </div>
-        </div>
-      </div>
+      {/* Bottom-right half-split solid black transition strip overlapping hero bottom-right */}
+      <HalfBlackStrip className="relative z-20 bg-white md:absolute md:inset-x-0 md:bottom-0 md:bg-transparent">
+        Student-powered course reviews, verified professors &amp; study guides.
+      </HalfBlackStrip>
     </section>
   )
 }

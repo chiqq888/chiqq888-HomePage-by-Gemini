@@ -18,10 +18,10 @@ const moradkSections = [
   { href: '#overview', label: 'Overview', index: '01' },
   { href: '#discover', label: 'Discover', index: '02' },
   { href: '#review-detail', label: 'Review Detail', index: '03' },
-  { href: '#architecture', label: 'Design System', index: '04' },
-  { href: '#share', label: 'Share', index: '05' },
-  { href: '#your-space', label: 'Your Space', index: '06' },
-  { href: '#people', label: 'People', index: '07' },
+  { href: '#share', label: 'Share Experience', index: '04' },
+  { href: '#your-space', label: 'Your Space', index: '05' },
+  { href: '#people', label: 'People', index: '06' },
+  { href: '#credits', label: 'Credits', index: '07' },
 ]
 
 type PendingTarget =
@@ -37,7 +37,7 @@ type SectionMenuProps = {
 
 function SectionMenu({ open, anchorRef, onRequestClose }: SectionMenuProps) {
   const { pathname, navigate } = useRouter()
-  const isMoradkPage = pathname === '/projects/moradk'
+  const isMoradkPage = pathname === '/projects/moradk' || pathname === '/project/moradk'
   const sections = isMoradkPage ? moradkSections : homeSections
 
   const dialogRef = useRef<HTMLDialogElement>(null)

@@ -3,12 +3,10 @@ import { gsap, useGSAP } from '../lib/gsap'
 import MoradkCreditsSection from '../sections/moradk/MoradkCreditsSection'
 import MoradkDiscoverSection from '../sections/moradk/MoradkDiscoverSection'
 import MoradkHeroSection from '../sections/moradk/MoradkHeroSection'
-import MoradkOverviewSection from '../sections/moradk/MoradkOverviewSection'
 import MoradkPeopleSection from '../sections/moradk/MoradkPeopleSection'
 import MoradkReviewDetailSection from '../sections/moradk/MoradkReviewDetailSection'
 import MoradkShareSection from '../sections/moradk/MoradkShareSection'
 import MoradkSpaceSection from '../sections/moradk/MoradkSpaceSection'
-import MoradkSystemSection from '../sections/moradk/MoradkSystemSection'
 
 function MoradkPage() {
   const pageRef = useRef<HTMLDivElement>(null)
@@ -79,26 +77,32 @@ function MoradkPage() {
   )
 
   return (
-    <div ref={pageRef} className="relative w-full">
+    <div
+      ref={pageRef}
+      style={{ fontFamily: 'var(--font-editorial)' }}
+      className="relative w-full bg-white font-normal text-[#111111] antialiased"
+    >
       <div
         aria-hidden="true"
         style={{ top: `${navHeight}px` }}
-        className={`pointer-events-none fixed inset-x-0 z-40 h-[2px] w-full bg-ink/10 transition-opacity duration-300 motion-reduce:hidden ${
+        className={`pointer-events-none fixed inset-x-0 z-40 h-[2px] w-full bg-black/10 transition-opacity duration-300 motion-reduce:hidden ${
           scrolled ? 'opacity-100' : 'opacity-0'
         }`}
       >
         <div ref={progressRef} className="h-full w-full origin-left scale-x-0 bg-[#f16322]" />
       </div>
 
-      <MoradkHeroSection />
-      <MoradkOverviewSection />
-      <MoradkDiscoverSection />
-      <MoradkReviewDetailSection />
-      <MoradkSystemSection />
-      <MoradkShareSection />
-      <MoradkSpaceSection />
-      <MoradkPeopleSection />
-      <MoradkCreditsSection />
+      <div className="mx-auto w-full max-w-[1280px] px-6 pt-3 pb-12 sm:px-10 sm:pt-4 sm:pb-16 md:px-14 lg:px-20 lg:pb-20">
+        <div className="w-full overflow-hidden border border-ink/15 bg-white">
+          <MoradkHeroSection />
+          <MoradkDiscoverSection />
+          <MoradkReviewDetailSection />
+          <MoradkShareSection />
+          <MoradkSpaceSection />
+          <MoradkPeopleSection />
+          <MoradkCreditsSection />
+        </div>
+      </div>
     </div>
   )
 }

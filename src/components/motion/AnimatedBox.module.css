@@ -89,6 +89,14 @@
     transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
+  .workHover [data-work-logo] {
+    transform-origin: left center;
+  }
+
+  .workHover [data-work-image] {
+    transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
   .workHover [data-work-status] {
     transform-origin: center;
   }
@@ -111,6 +119,10 @@
 
   .workHover[data-box-motion='revealed']:hover::after {
     transform: translateX(115%);
+  }
+
+  .workHover[data-box-motion='revealed']:hover [data-work-image] {
+    transform: scale(1.04);
   }
 
   .workHover[data-box-motion='revealed']:hover [data-work-logo] {
